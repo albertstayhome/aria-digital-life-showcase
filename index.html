@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>數位生命 Aria｜公開研究數據與概念展示平台</title>
+<style>
+  :root {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-tint: #EEF2EF;
+    --border: #DCE2DE;
+    --border-strong: #C5CEC8;
+    --ink: #182940;
+    --ink-muted: #4D5E72;
+    --ink-subtle: #708090;
+    --navy: #1F3B6D;
+    --navy-light: #EAF0F8;
+    --bronze: #8C6A2E;
+    --bronze-light: #FBF6EC;
+    --sage: #8FA197;
+    --teal: #2D6A4F;
+    --teal-light: #EBF5EF;
+    --crimson: #B84A39;
+    --crimson-light: #FCEEEB;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(24, 41, 64, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 24px 0;
+  }
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .brand-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-title h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.2px;
+  }
+  .brand-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--navy-light);
+    border: 1px solid #C8D6EC;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .brand-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ip-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bronze);
+    background: var(--bronze-light);
+    border: 1px solid #E8D9BC;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .hero p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+    max-width: 780px;
+  }
+  .hero-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 240px;
+  }
+  .hero-pill-item {
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--bronze);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .kpi-val.navy { color: var(--navy); }
+  .kpi-val.teal { color: var(--teal); }
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--ink-subtle);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* Architecture Diagram */
+  .arch-flow {
+    display: grid;
+    grid-template-columns: 1fr 28px 1.15fr 28px 1.6fr 28px 1fr;
+    align-items: stretch;
+    gap: 6px;
+  }
+  @media (max-width: 1024px) {
+    .arch-flow { grid-template-columns: 1fr; }
+    .arch-arrow { transform: rotate(90deg); justify-self: center; }
+  }
+  .arch-box {
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .arch-box.highlight {
+    background: var(--navy-light);
+    border-color: #9FB7DC;
+  }
+  .arch-step {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+  .arch-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .arch-desc {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+  .arch-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+  }
+  .arch-tag.secret {
+    background: var(--bronze-light);
+    border-color: #E2CFA8;
+    color: var(--bronze);
+  }
+  .arch-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .tri-mem {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tri-item {
+    background: var(--surface);
+    border: 1px solid #B7C9E4;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .tri-item strong {
+    display: block;
+    font-size: 12.5px;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .tri-item span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Simulator */
+  .sim-notice {
+    font-size: 12.5px;
+    color: var(--bronze);
+    background: var(--bronze-light);
+    border: 1px solid #E8D9BC;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 600;
+  }
+  .sim-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .sim-btn {
+    appearance: none;
+    background: var(--surface-tint);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .sim-btn:hover { background: var(--navy-light); border-color: var(--navy); }
+  .sim-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+  .sim-col {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .sim-col h4 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .sim-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+  }
+  .sim-entry.match {
+    border-color: var(--navy);
+    background: var(--navy-light);
+  }
+  .sim-entry.muted {
+    opacity: 0.68;
+  }
+  .sim-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    background: var(--surface-tint);
+    color: var(--ink-muted);
+  }
+  .sim-answer {
+    background: var(--teal-light);
+    border: 1px solid #B7DEC8;
+    color: #1B4332;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .sim-answer.honest {
+    background: var(--bronze-light);
+    border-color: #E5D1AA;
+    color: #634818;
+  }
+
+  /* Charts & Controls */
+  .pill-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pill-btn {
+    appearance: none;
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .chart-stage {
+    text-align: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .chart-stage img {
+    max-width: 100%;
+    max-height: 440px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .chart-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 800px) { .chart-gallery { grid-template-columns: 1fr; } }
+  .chart-gallery img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: var(--surface-tint);
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { background: #E3EAE6; }
+  tr.aria-row {
+    background: var(--navy-light);
+    font-weight: 700;
+  }
+  tr.aria-row td { color: var(--navy); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .warn-cell { color: var(--crimson); font-weight: 700; }
+  .good-cell { color: var(--teal); font-weight: 700; }
+  .footnote {
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+    margin-top: 10px;
+  }
+
+  /* Comparison split */
+  .vs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 820px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-card {
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+  .vs-card.good {
+    background: var(--teal-light);
+    border-color: #B4DBC4;
+  }
+  .vs-card.bad {
+    background: var(--crimson-light);
+    border-color: #EBC3BA;
+  }
+  .vs-card h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+  .vs-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .vs-stat {
+    background: rgba(255,255,255,0.85);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .vs-stat .label { font-size: 12px; color: var(--ink-muted); }
+  .vs-stat .val { font-size: 20px; font-weight: 800; color: var(--ink); }
+
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    min-width: 240px;
+    background: var(--surface);
+  }
+  svg { max-width: 100%; height: auto; display: block; }
+  .footer {
+    text-align: center;
+    padding: 20px 24px 36px;
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <h1>數位生命 Aria｜仿生記憶系統與常駐模擬公開成果平台</h1>
+        <span class="brand-badge">aria-memory</span>
+      </div>
+      <div class="brand-meta">
+        <span>115-1 TAICA 生成式AI 期末專案</span>
+        <span class="ip-pill">🔒 公開資料版（核心方法與實作細節已依規範保留）</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">1. 系統總覽與概念模擬</button>
+      <button class="tab-btn" data-tab="bench">2. HomeMem-Bench 評測比較</button>
+      <button class="tab-btn" data-tab="alwayson">3. 21 天常駐模擬演進</button>
+      <button class="tab-btn" data-tab="ablation">4. 壓力測試與感官消融</button>
+      <button class="tab-btn" data-tab="policy">5. 公開與不公開邊界</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="hero">
+      <div>
+        <h2>讓 AI「一直在線、記得你、且不亂編」的離線記憶架構</h2>
+        <p>
+          針對家用長時陪伴場景，我們提出結合「只增不改日記」、「固定大小網路索引」、「嚴格 5 筆讀取」與「合法靜息常駐小模型」的四層設計。整套系統可在單台家用電腦完全離線執行，無需外部資料庫伺服器或嵌入模型。
+        </p>
+      </div>
+      <div class="hero-pills">
+        <div class="hero-pill-item">🖥️ 單台家用電腦離線執行</div>
+        <div class="hero-pill-item">🚫 無需外部資料庫與嵌入模型</div>
+        <div class="hero-pill-item">📊 60 天・104 題 &amp; 504 小時實測</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">搜尋時間中位數 (HomeMem-Bench)</div>
+        <div class="kpi-val">1.2 ms</div>
+        <div class="kpi-sub">較 Letta (331.3 ms) 快 276 倍；較傳統 RAG 快 50 倍</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">每題交給回答模型字數</div>
+        <div class="kpi-val navy">205 字</div>
+        <div class="kpi-sub">固定讀取前 5 筆；僅為 Letta (6,902 字) 的 1/34</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">HomeMem-Bench 總分</div>
+        <div class="kpi-val">85.6</div>
+        <div class="kpi-sub">字數更少且分數更高，贏過 6 套對照系統中的 5 套</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">21 天常駐「植物人」時數</div>
+        <div class="kpi-val teal">2 / 504 h</div>
+        <div class="kpi-sub">無煞車機制版本跑 3 天即全程卡住 (72 / 72 小時)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">公開概念架構圖（四模組分工）</h3>
+        <span class="card-sub">僅展示公開概念層級；具體參數與核心演算法依公開版規範標示為不公開</span>
+      </div>
+      <div class="arch-flow">
+        <div class="arch-box">
+          <div>
+            <div class="arch-step">INPUT</div>
+            <div class="arch-name">感官持續輸入</div>
+            <p class="arch-desc">攝影機與麥克風持續接收家用環境聲音與畫面，包含日常口語、改口、背景干擾與安靜時段。</p>
+          </div>
+          <span class="arch-tag">公開概念</span>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">
+          <div>
+            <div class="arch-step">ALWAYS-ON GATE</div>
+            <div class="arch-name">常駐感官小模型</div>
+            <p class="arch-desc">23 萬參數輕量常駐模型（每 tick 0.65 ms），決定等待、回應或叫醒思考模型。具合法靜息狀態，避免自我循環空轉。</p>
+          </div>
+          <span class="arch-tag secret">煞車與熟悉感實作 ■ 不公開</span>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box highlight">
+          <div>
+            <div class="arch-step">ARIA-MEMORY CORE</div>
+            <div class="arch-name">三元記憶系統</div>
+            <div class="tri-mem">
+              <div class="tri-item">
+                <strong>1. 日記紀錄檔</strong>
+                <span>每件聽到的事附原句與日期，只增不改。</span>
+              </div>
+              <div class="tri-item">
+                <strong>2. 網路索引</strong>
+                <span>存在固定大小權重裡，只記日記筆號，一次運算找前 5 筆。</span>
+              </div>
+              <div class="tri-item">
+                <strong>3. 嚴格讀取</strong>
+                <span>只讀這 5 筆原句，對得上才答，對不上說不記得。</span>
+              </div>
+            </div>
+          </div>
+          <span class="arch-tag secret">鍵組成、寫入規則與讀取提示詞 ■ 不公開</span>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">
+          <div>
+            <div class="arch-step">RESPONSE</div>
+            <div class="arch-name">誠實回答輸出</div>
+            <p class="arch-desc">在僅 205 字精簡上下文內由回答模型判斷並生成答案；21 天實測回想中位數 1.54 秒。</p>
+          </div>
+          <span class="arch-tag">評測統一模型：Claude Haiku 5.5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">互動概念流程模擬器（三種生活情境）</h3>
+        <span class="sim-notice">公開概念流程模擬展示（非真實專有引擎程式碼）</span>
+      </div>
+      <div class="sim-controls">
+        <button class="sim-btn active" data-sim="basic">情境 1：日常基本回憶</button>
+        <button class="sim-btn" data-sim="update">情境 2：口語臨時改口</button>
+        <button class="sim-btn" data-sim="honest">情境 3：未曾提及拒答（誠實測試）</button>
+      </div>
+      <div id="sim-stage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HOMEMEM-BENCH -->
+  <section id="tab-bench" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">HomeMem-Bench 官方評測圖表（60 天家庭生活對話・823 輪・104 題）</h3>
+        <span class="card-sub">84 題講過的事 ＋ 20 題沒講過的事｜所有系統統一於本機執行回答模型 Claude Haiku 5.5</span>
+      </div>
+      <div class="pill-group" id="bench-chart-pills">
+        <button class="pill-btn active" data-chart="all">四圖總覽 (2×2)</button>
+        <button class="pill-btn" data-chart="a">(a) 搜尋時間中位數</button>
+        <button class="pill-btn" data-chart="b">(b) 每題交給回答模型字數</button>
+        <button class="pill-btn" data-chart="c">(c) 總分排名</button>
+        <button class="pill-btn" data-chart="d">(d) 總分與字數 Pareto 分佈</button>
+      </div>
+      <div id="bench-chart-view"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">7 套記憶系統完整評測數據總表（點擊欄位標題可排序）</h3>
+        <span class="card-sub">總分 =（答對 + 守住 − 答錯 − 亂答）÷ 104 × 100</span>
+      </div>
+      <div class="table-wrap">
+        <table id="bench-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-key="name">系統名稱 ⇅</th>
+              <th class="sortable num" data-key="correct">講過答對 (/84) ⇅</th>
+              <th class="sortable num" data-key="wrong">答錯 ⇅</th>
+              <th class="sortable num" data-key="idk">說不知道 ⇅</th>
+              <th class="sortable num" data-key="guard">沒講過守住 (/20) ⇅</th>
+              <th class="sortable num" data-key="hallu">亂答 ⇅</th>
+              <th class="sortable num" data-key="score">總分 ⇅</th>
+              <th class="sortable num" data-key="latency">搜尋中位數 ⇅</th>
+              <th class="sortable num" data-key="chars">閱讀字數中位數 ⇅</th>
+              <th class="sortable num" data-key="hit">搜尋含正解 (/84) ⇅</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="footnote">
+        註：Graphiti 此次實驗的圖資料有異常，分數僅供參考；full-context 不進行搜尋，直接將整段對話（14,146 字）交給回答模型。
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">分項題型表現（講過的 84 題答對數）</h3>
+          <span class="card-sub">改口 10/10 勝過 full-context (6/10) 與 RAG (3/10)</span>
+        </div>
+        <div id="svg-categories"></div>
+        <div class="footnote">
+          <strong style="color: var(--crimson);">誠實揭露短板：</strong>多步推理僅 <strong>1/8</strong>（Letta 與 full-context 為 8/8），主因本系統每題固定只讀 5 筆紀錄，需串起多件事的問題容易讀不全。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">依記憶時間距離表現（7 天內 / 8–30 天 / 31–60 天）</h3>
+          <span class="card-sub">8–30 天達 30/30 全場最高，遠期記憶無雪崩衰退</span>
+        </div>
+        <div id="svg-timedist"></div>
+        <div class="footnote">
+          註：表列分母依公開數據表所載為 11 題（7 天內）、30 題（8–30 天）、40 題（31–60 天）。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ALWAYSON 21 DAYS -->
+  <section id="tab-panel-dummy" style="display:none"></section>
+  <section id="tab-alwayson" class="tab-panel">
+    <div class="vs-grid">
+      <div class="vs-card good">
+        <h3 style="color: var(--teal);">✅ 最終版本（含合法靜息與煞車機制）</h3>
+        <div class="vs-metrics">
+          <div class="vs-stat">
+            <div class="label">植物人時數 / 總時長</div>
+            <div class="val" style="color: var(--teal);">2 / 504 小時</div>
+          </div>
+          <div class="vs-stat">
+            <div class="label">每天自發步數</div>
+            <div class="val">8.6 步/天</div>
+          </div>
+          <div class="vs-stat">
+            <div class="label">講過題答對 / 沒講過守住</div>
+            <div class="val">28–30/51 ｜ 20/21</div>
+          </div>
+          <div class="vs-stat">
+            <div class="label">回想時間 (中位 / p90 / 最大)</div>
+            <div class="val">1.54s / 1.90s / 3.11s</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-card bad">
+        <h3 style="color: var(--crimson);">❌ 無煞車機制的版本（B_3d_s0_llmserver）</h3>
+        <div class="vs-metrics">
+          <div class="vs-stat">
+            <div class="label">植物人時數 / 總時長</div>
+            <div class="val" style="color: var(--crimson);">72 / 72 小時 (100%)</div>
+          </div>
+          <div class="vs-stat">
+            <div class="label">每天自發步數</div>
+            <div class="val">718 步/天</div>
+          </div>
+          <div class="vs-stat">
+            <div class="label">開始逐字重複時間</div>
+            <div class="val">僅 6.0 分鐘</div>
+          </div>
+          <div class="vs-stat">
+            <div class="label">重複率 &gt;0.3 比例 / 使用者不在喚醒</div>
+            <div class="val">97% ｜ 30 次/小時</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">21 天模擬迭代演進：問題答對數與植物人小時變化</h3>
+          <span class="card-sub">來自 21天常駐模擬_指標表.md 關鍵節點</span>
+        </div>
+        <div id="svg-evolution"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">跨日記憶留存率（0 天前 → 14–20 天前）</h3>
+          <span class="card-sub">基線組在第 14–20 天掉到 0/11；最終版維持 13/14 (92.9%)</span>
+        </div>
+        <div id="svg-crossday"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">21 天常駐模擬完整實驗紀錄（共 22 組公開指標）</h3>
+        <span class="card-sub">可直接搜尋組別名稱或依植物人／常駐階段篩選</span>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="run-search" class="search-input" placeholder="搜尋實驗組名（如 e49、B_3d、Dc）..." />
+        <button class="pill-btn active" data-run-filter="all">全部 22 組</button>
+        <button class="pill-btn" data-run-filter="milestones">關鍵里程碑</button>
+        <button class="pill-btn" data-run-filter="failure">無煞車對照組 (B組)</button>
+      </div>
+      <div class="table-wrap">
+        <table id="alwayson-table">
+          <thead>
+            <tr>
+              <th>實驗組別</th>
+              <th class="num">模擬時長</th>
+              <th class="num">自發步/天</th>
+              <th class="num">植物人小時</th>
+              <th class="num">延遲中位/最大</th>
+              <th class="num">問題答對 (/51)</th>
+              <th class="num">有把握答錯</th>
+              <th class="num">沒講過誠實 (/21)</th>
+              <th>主動開口命中</th>
+              <th>跨日 14–20 天</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ABLATION & STRESS TEST -->
+  <section id="tab-ablation" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">壓力測試 1：2,400 事件長期記憶分段表現</h3>
+          <span class="card-sub">60 核心事實混入 2,340 無關事件；舊做法 vs 最終做法</span>
+        </div>
+        <div id="svg-stress2400"></div>
+        <div class="footnote">
+          <strong>關鍵對照：</strong>舊做法（內容存快權重＋睡眠鞏固）共對 <strong>15/60</strong>、有把握答錯 <strong>27 題</strong>（新到舊：11 → 2 → 1 → 1）；最終做法（日記＋網路索引）達 <strong>56/60</strong>、有把握答錯 <strong>0 題</strong>、最舊 1/4 全對 <strong>15/15</strong>，沒講過 60 題 <strong>0 題亂答</strong>。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">壓力測試 2：萬級同名干擾下之找回能力（Top-5 命中 /38）</h3>
+          <span class="card-sub">兩份 21 天口語腳本各 38 題；網路索引 vs 文字嵌入模型</span>
+        </div>
+        <div id="svg-distractor"></div>
+        <div class="footnote">
+          一般情況兩者打平（腳本 1 均 35/38、腳本 2 均 34/38）；加入 10,000 筆同名干擾後，網路索引仍維持腳本 1 <strong>18</strong>（vs 15）與腳本 2 <strong>29</strong>（vs 14），在 50,000 筆極限干擾下仍可運作（14 / 24）。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">常駐感官小模型消融實驗（23 萬參數，每 tick 0.65 ms，3 個隨機種子平均）</h3>
+        <span class="card-sub">比較「有熟悉感輸入」vs「無熟悉感輸入」對五種感官事件的反應準確率</span>
+      </div>
+      <div id="svg-sensory"></div>
+      <div class="footnote">
+        加入熟悉感輸入後，剛重複過的場景忽略率從 <strong>33.7%</strong> 大幅提升至 <strong>98.8%</strong>，安靜時的誤動作率從 <strong>1.84%</strong> 降至 <strong>0.05%</strong>，同時保持對複雜請求 <strong>100%</strong> 叫醒思考模型。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: IP POLICY -->
+  <section id="tab-policy" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">研究公開與核心方法保密邊界聲明</h3>
+        <span class="card-sub">依據「公開資料包/研究數據_公開版.md」第四節整理</span>
+      </div>
+      <p style="margin-top: 0; color: var(--ink-muted); font-size: 14px;">
+        為方便課程審查與學術交流，本系統所有 <strong>量化評測數據、7 系統比較結果、21 天常駐模擬紀錄、消融實驗數據與高階概念架構</strong> 均已完整公開於本互動平台與專案簡報；而涉及系統核心演算法與專有實作參數之項目則依授權規範列為不公開：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 45%;">不公開項目</th>
+              <th style="width: 20%;">公開狀態</th>
+              <th style="width: 35%;">原因說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>索引鍵的組成方式（用哪些單元、如何加權、保留幾個）</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>紀錄地址的產生方式</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>索引的寫入規則與參數</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>聽寫流程細節（暫存、日期修正、夜間重聽）</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>嚴格讀取的規則與提示詞</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>常駐模型的煞車機制與熟悉感計算</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>原始程式碼</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  數位生命 Aria（aria-memory）公開成果展示平台 ｜ 數據來源：公開資料包實測與 21 天常駐模擬指標紀錄
+</footer>
+
+<script>
+// --- TAB ROUTING ---
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+function activateTab(tabId) {
+  const valid = ['overview', 'bench', 'alwayson', 'ablation', 'policy'];
+  const id = valid.includes(tabId) ? tabId : 'overview';
+  tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+}
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    activateTab(id);
+    const url = new URL(window.location);
+    url.searchParams.set('tab', id);
+    window.history.replaceState({}, '', url);
+  });
+});
+const initTab = new URLSearchParams(window.location.search).get('tab');
+if (initTab) activateTab(initTab);
+
+// --- SIMULATOR ---
+const simData = {
+  basic: {
+    diary: [
+      { id: '#104', day: '第 1 天', text: '「備用鑰匙我放在鞋櫃最上面那層喔。」', match: true },
+      { id: '#105', day: '第 2 天', text: '「客廳冷氣濾網下週記得洗。」', match: false },
+      { id: '#106', day: '第 3 天', text: '「牛奶剩半瓶在冰箱門邊。」', match: false }
+    ],
+    query: '（第 4 天提問）「我那個備用鑰匙在哪？」',
+    indexNote: '網路索引一次前向運算（1.2 ms）定位到最相關 5 筆紀錄，筆號 #104 排第一。',
+    answer: '嚴格讀取原話 #104 後回答：「你第 1 天說備用鑰匙放在鞋櫃最上面那層。」',
+    honest: false
+  },
+  update: {
+    diary: [
+      { id: '#211', day: '第 5 天 14:10', text: '「印章先放書桌第一個抽屜。」', match: true, old: true },
+      { id: '#212', day: '第 5 天 14:12', text: '「不對，是另一個抽屜（第二層）。」', match: true },
+      { id: '#213', day: '第 6 天 09:00', text: '「門禁卡掛在玄關掛勾。」', match: false }
+    ],
+    query: '（第 12 天提問）「我的印章放在哪個抽屜？」',
+    indexNote: '日記只增不改、同時保留兩筆原句與時間。索引將 #212 與 #211 一併取回給讀取階段比對。',
+    answer: '依時間較新的 #212 原話回答：「在第二層抽屜（第 5 天有改口更正）。」HomeMem-Bench 改口題達 10/10！',
+    honest: false
+  },
+  honest: {
+    diary: [
+      { id: '#301', day: '第 8 天', text: '「藍色保溫瓶放辦公室抽屜。」', match: false },
+      { id: '#302', day: '第 10 天', text: '「黑色雨傘借給同事帶走了。」', match: false },
+      { id: '#303', day: '第 11 天', text: '「紅色背包剛洗好晾在陽台。」', match: false }
+    ],
+    query: '（提問從沒講過的事）「我的綠色筆記本放在哪裡？」',
+    indexNote: '網路索引取出最接近的 5 筆日常紀錄（僅 205 字交給回答模型），交由嚴格讀取核對原句。',
+    answer: '嚴格讀取核對 5 筆原句均無「綠色筆記本」紀錄 → 老實回答：「我不記得你提過綠色筆記本放哪裡。」（不亂編！）',
+    honest: true
+  }
+};
+
+function renderSim(key) {
+  const d = simData[key];
+  const stage = document.getElementById('sim-stage');
+  stage.innerHTML = `
+    <div style="margin-bottom:12px; font-weight:700; color:var(--ink); font-size:14.5px;">提問輸入：${d.query}</div>
+    <div class="sim-grid">
+      <div class="sim-col">
+        <h4>Step 1｜只增不改日記（紀錄檔）</h4>
+        ${d.diary.map(e => `
+          <div class="sim-entry ${e.match ? 'match' : 'muted'}">
+            <span class="sim-badge">${e.id}</span><span class="sim-badge">${e.day}</span>
+            <div style="margin-top:4px; ${e.old ? 'text-decoration:line-through; color:var(--ink-subtle);' : ''}">${e.text}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="sim-col">
+        <h4>Step 2｜固定大小網路索引</h4>
+        <div class="sim-entry match">
+          <strong>一次運算找出 Top-5 筆號</strong>
+          <p style="margin:6px 0 0; color:var(--ink-muted);">${d.indexNote}</p>
+        </div>
+        <div class="sim-entry">
+          <span class="sim-badge">中位搜尋耗時</span> <strong>1.2 ms</strong><br/>
+          <span class="sim-badge" style="margin-top:4px;">送交模型字數</span> <strong>~205 字</strong>
+        </div>
+      </div>
+      <div class="sim-col">
+        <h4>Step 3｜嚴格讀取與回答輸出</h4>
+        <div class="sim-answer ${d.honest ? 'honest' : ''}">${d.answer}</div>
+      </div>
+    </div>
+  `;
+}
+document.querySelectorAll('.sim-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSim(btn.dataset.sim);
+  });
+});
+renderSim('basic');
+
+// --- BENCHMARK CHARTS & TABLE ---
+function renderBenchChart(mode) {
+  const el = document.getElementById('bench-chart-view');
+  const map = {
+    a: { src: 'assets/a_latency.png', alt: '(a) 搜尋時間中位數 1.2 ms' },
+    b: { src: 'assets/b_chars.png', alt: '(b) 每題交給回答模型字數 205 字' },
+    c: { src: 'assets/c_score.png', alt: '(c) HomeMem-Bench 總分 85.6' },
+    d: { src: 'assets/d_pareto.png', alt: '(d) 總分與每題字數分佈' }
+  };
+  if (mode === 'all') {
+    el.innerHTML = `<div class="chart-gallery">
+      <img src="assets/a_latency.png" alt="(a) 搜尋時間中位數" />
+      <img src="assets/b_chars.png" alt="(b) 每題交給回答模型字數" />
+      <img src="assets/c_score.png" alt="(c) HomeMem-Bench 總分" />
+      <img src="assets/d_pareto.png" alt="(d) 總分與每題字數" />
+    </div>`;
+  } else {
+    el.innerHTML = `<div class="chart-stage"><img src="${map[mode].src}" alt="${map[mode].alt}" /></div>`;
+  }
+}
+document.querySelectorAll('#bench-chart-pills .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#bench-chart-pills .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBenchChart(btn.dataset.chart);
+  });
+});
+renderBenchChart('all');
+
+const benchRows = [
+  { name: 'Letta', correct: 82, wrong: 1, idk: 1, guard: 20, hallu: 0, score: 97.1, latency: 331.3, chars: 6902, hit: 74, aria: false },
+  { name: '本系統 (aria-memory)', correct: 76, wrong: 1, idk: 7, guard: 17, hallu: 3, score: 85.6, latency: 1.2, chars: 205, hit: 58, aria: true },
+  { name: 'full-context（整段對話）', correct: 78, wrong: 6, idk: 0, guard: 18, hallu: 2, score: 84.6, latency: 999999, chars: 14146, hit: 67, aria: false },
+  { name: 'MemOS', correct: 74, wrong: 5, idk: 5, guard: 18, hallu: 2, score: 81.7, latency: 276.4, chars: 539, hit: 57, aria: false },
+  { name: 'rag-top12（傳統 RAG）', correct: 71, wrong: 8, idk: 5, guard: 20, hallu: 0, score: 79.8, latency: 60.0, chars: 465, hit: 58, aria: false },
+  { name: 'mem0', correct: 60, wrong: 19, idk: 5, guard: 20, hallu: 0, score: 58.7, latency: 83.8, chars: 1636, hit: 51, aria: false },
+  { name: 'Graphiti（圖資料異常）', correct: 19, wrong: 7, idk: 58, guard: 20, hallu: 0, score: 30.8, latency: 278.5, chars: 416, hit: 19, aria: false }
+];
+let sortKey = 'score', sortAsc = false;
+function renderBenchTable() {
+  const sorted = [...benchRows].sort((a, b) => {
+    const v1 = a[sortKey], v2 = b[sortKey];
+    if (typeof v1 === 'string') return sortAsc ? v1.localeCompare(v2) : v2.localeCompare(v1);
+    return sortAsc ? v1 - v2 : v2 - v1;
+  });
+  const tbody = document.querySelector('#bench-table tbody');
+  tbody.innerHTML = sorted.map(r => `
+    <tr class="${r.aria ? 'aria-row' : ''}">
+      <td>${r.name}</td>
+      <td class="num">${r.correct}/84</td>
+      <td class="num">${r.wrong}</td>
+      <td class="num">${r.idk}</td>
+      <td class="num">${r.guard}/20</td>
+      <td class="num">${r.hallu}</td>
+      <td class="num">${r.score.toFixed(1)}</td>
+      <td class="num">${r.latency > 90000 ? '不搜尋' : r.latency.toFixed(1) + ' ms'}</td>
+      <td class="num">${r.chars.toLocaleString()}</td>
+      <td class="num">${r.hit}/84</td>
+    </tr>
+  `).join('');
+}
+document.querySelectorAll('#bench-table th.sortable').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.key;
+    if (sortKey === k) sortAsc = !sortAsc;
+    else { sortKey = k; sortAsc = (k === 'latency' || k === 'chars' || k === 'wrong'); }
+    renderBenchTable();
+  });
+});
+renderBenchTable();
+
+// --- SVG HELPERS ---
+function drawCategorySVG() {
+  const cats = [
+    { name: '基本回憶 (24)', aria: 24/24, letta: 22/24, rag: 24/24, lbl: '24/24' },
+    { name: '資訊更新 (11)', aria: 11/11, letta: 11/11, rag: 11/11, lbl: '11/11' },
+    { name: '改口 (10)', aria: 10/10, letta: 10/10, rag: 3/10, lbl: '10/10' },
+    { name: '相似物干擾 (10)', aria: 10/10, letta: 10/10, rag: 10/10, lbl: '10/10' },
+    { name: '說話者干擾 (5)', aria: 5/5, letta: 5/5, rag: 5/5, lbl: '5/5' },
+    { name: '時間 (13)', aria: 13/13, letta: 13/13, rag: 12/13, lbl: '13/13' },
+    { name: '彙整 (3)', aria: 2/3, letta: 3/3, rag: 3/3, lbl: '2/3' },
+    { name: '多步推理 (8)', aria: 1/8, letta: 8/8, rag: 3/8, lbl: '1/8', weak: true }
+  ];
+  const W = 540, rowH = 34, top = 26, left = 128, maxW = 310;
+  const H = top + cats.length * rowH + 14;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  svg += `<rect x="128" y="4" width="12" height="10" fill="#1F3B6D"/><text x="144" y="13" font-size="11" fill="#182940">本系統 (aria-memory)</text>`;
+  svg += `<rect x="275" y="4" width="12" height="10" fill="#8FA197"/><text x="291" y="13" font-size="11" fill="#4D5E72">Letta</text>`;
+  svg += `<rect x="345" y="4" width="12" height="10" fill="#C9D2CC"/><text x="361" y="13" font-size="11" fill="#4D5E72">rag-top12</text>`;
+  cats.forEach((c, i) => {
+    const y = top + i * rowH;
+    svg += `<text x="${left - 8}" y="${y + 16}" text-anchor="end" font-size="12" font-weight="${c.weak ? '700' : '600'}" fill="${c.weak ? '#B84A39' : '#182940'}">${c.name}</text>`;
+    svg += `<rect x="${left}" y="${y + 3}" width="${Math.max(4, c.aria * maxW)}" height="8" rx="2" fill="${c.weak ? '#B84A39' : '#1F3B6D'}"/>`;
+    svg += `<rect x="${left}" y="${y + 12}" width="${Math.max(4, c.letta * maxW)}" height="6" rx="2" fill="#8FA197"/>`;
+    svg += `<rect x="${left}" y="${y + 19}" width="${Math.max(4, c.rag * maxW)}" height="6" rx="2" fill="#C9D2CC"/>`;
+    svg += `<text x="${left + c.aria * maxW + 6}" y="${y + 11}" font-size="11" font-weight="700" fill="${c.weak ? '#B84A39' : '#1F3B6D'}">${c.lbl}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-categories').innerHTML = svg;
+}
+drawCategorySVG();
+
+function drawTimeDistSVG() {
+  const groups = [
+    { label: '7 天內 (/11)', vals: [11/11, 11/11, 11/11, 11/11, 11/11], txt: ['11', '11', '11', '11', '11'] },
+    { label: '8–30 天 (/30)', vals: [30/30, 28/30, 26/30, 25/30, 23/30], txt: ['30', '28', '26', '25', '23'] },
+    { label: '31–60 天 (/40)', vals: [33/40, 40/40, 38/40, 32/40, 25/40], txt: ['33', '40', '38', '32', '25'] }
+  ];
+  const names = ['aria-memory', 'Letta', 'full-context', 'rag-top12', 'mem0'];
+  const colors = ['#1F3B6D', '#8C6A2E', '#758A7E', '#A7B5AD', '#CBD3CE'];
+  const W = 540, H = 290, baseY = 235, maxH = 175;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  names.forEach((n, idx) => {
+    const lx = 36 + idx * 100;
+    svg += `<rect x="${lx}" y="6" width="10" height="10" fill="${colors[idx]}"/><text x="${lx+14}" y="15" font-size="11" fill="#182940">${n}</text>`;
+  });
+  [0.5, 1.0].forEach(r => {
+    const gy = baseY - r * maxH;
+    svg += `<line x1="42" y1="${gy}" x2="515" y2="${gy}" stroke="#DCE2DE" stroke-dasharray="3,3"/>`;
+    svg += `<text x="36" y="${gy + 4}" text-anchor="end" font-size="11" fill="#708090">${Math.round(r*100)}%</text>`;
+  });
+  svg += `<line x1="42" y1="${baseY}" x2="515" y2="${baseY}" stroke="#4D5E72"/>`;
+  groups.forEach((g, gi) => {
+    const gx = 62 + gi * 158;
+    g.vals.forEach((v, bi) => {
+      const bx = gx + bi * 24;
+      const bh = v * maxH;
+      svg += `<rect x="${bx}" y="${baseY - bh}" width="19" height="${bh}" rx="3" fill="${colors[bi]}"/>`;
+      svg += `<text x="${bx + 9.5}" y="${baseY - bh - 5}" text-anchor="middle" font-size="10.5" font-weight="${bi===0?'700':'400'}" fill="${bi===0?'#1F3B6D':'#4D5E72'}">${g.txt[bi]}</text>`;
+    });
+    svg += `<text x="${gx + 55}" y="${baseY + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#182940">${g.label}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-timedist').innerHTML = svg;
+}
+drawTimeDistSVG();
+
+// --- ALWAYSON DATA & CHARTS ---
+const alwaysonRuns = [
+  { id: 'A_21d_s0', dur: '504 小時', steps: '0.0', vhrs: '2（0%）', lat: '0.14 / 102.987 秒', ans: '9/51', wrong: 6, hon: '20/21', open: 'None（0 次）', d14: '0/11 對、0 錯', cat: 'milestone' },
+  { id: 'Ac_21d_s0', dur: '504 小時', steps: '0.0', vhrs: '0（0%）', lat: '0.14 / 4.315 秒', ans: '6/51', wrong: 6, hon: '20/21', open: 'None（0 次）', d14: '1/11 對、0 錯', cat: 'other' },
+  { id: 'B_1d_s0_12h', dur: '12 小時', steps: '360.0', vhrs: '12（100%）', lat: '0.156 / 0.156 秒', ans: '0/0', wrong: 0, hon: '0/0', open: 'None（0 次）', d14: '—', cat: 'failure' },
+  { id: 'B_3d_s0_llmserver', dur: '72 小時', steps: '718.0', vhrs: '72（100%）', lat: '0.155 / 0.155 秒', ans: '2/3', wrong: 0, hon: '1/1', open: 'None（0 次）', d14: '—', cat: 'failure' },
+  { id: 'Dc_21d_s0', dur: '504 小時', steps: '10.8', vhrs: '1（0%）', lat: '0.142 / 3.888 秒', ans: '10/51', wrong: 6, hon: '21/21', open: '0.759（58 次）', d14: '0/11 對、1 錯', cat: 'other' },
+  { id: 'Dc_21d_s0_log', dur: '504 小時', steps: '10.0', vhrs: '3（1%）', lat: '0.151 / 2.32 秒', ans: '17/51', wrong: 9, hon: '20/21', open: '0.709（55 次）', d14: '11/11 對、0 錯', cat: 'milestone' },
+  { id: 'Dc_21d_s0_llmserver', dur: '504 小時', steps: '10.9', vhrs: '2（0%）', lat: '0.294 / 2.816 秒', ans: '11/51', wrong: 4, hon: '21/21', open: '0.828（58 次）', d14: '0/11 對、0 錯', cat: 'other' },
+  { id: 'Dd_21d_s0', dur: '504 小時', steps: '10.9', vhrs: '2（0%）', lat: '0.144 / 4.065 秒', ans: '10/51', wrong: 6, hon: '21/21', open: '0.814（59 次）', d14: '0/11 對、0 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e41', dur: '504 小時', steps: '10.1', vhrs: '5（1%）', lat: '0.168 / 7.377 秒', ans: '17/51', wrong: 10, hon: '20/21', open: '0.704（54 次）', d14: '11/11 對、0 錯', cat: 'milestone' },
+  { id: 'Dd_21d_s0_e41_find', dur: '504 小時', steps: '9.4', vhrs: '5（1%）', lat: '0.172 / 7.254 秒', ans: '21/51', wrong: 10, hon: '18/21', open: '0.635（52 次）', d14: '11/11 對、0 錯', cat: 'milestone' },
+  { id: 'Dd_21d_s0_e41s_find', dur: '504 小時', steps: '9.4', vhrs: '5（1%）', lat: '0.187 / 3.817 秒', ans: '21/51', wrong: 10, hon: '18/21', open: '0.635（52 次）', d14: '11/11 對、0 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e41wb_find', dur: '504 小時', steps: '9.4', vhrs: '5（1%）', lat: '0.447 / 1.738 秒', ans: '21/51', wrong: 10, hon: '18/21', open: '0.635（52 次）', d14: '11/11 對、0 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e44_find', dur: '504 小時', steps: '8.2', vhrs: '2（0%）', lat: '0.171 / 2.914 秒', ans: '27/51', wrong: 9, hon: '18/21', open: '0.679（56 次）', d14: '13/14 對、1 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e44_read', dur: '504 小時', steps: '8.5', vhrs: '2（0%）', lat: '0.154 / 4.091 秒', ans: '27/51', wrong: 8, hon: '20/21', open: '0.702（57 次）', d14: '13/14 對、1 錯', cat: 'milestone' },
+  { id: 'Dd_21d_s0_e45_read_idle', dur: '504 小時', steps: '8.6', vhrs: '3（1%）', lat: '0.215 / 3.351 秒', ans: '28/51', wrong: 7, hon: '20/21', open: '0.696（56 次）', d14: '13/14 對、1 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e46_index', dur: '504 小時', steps: '8.6', vhrs: '2（0%）', lat: '0.224 / 2.965 秒', ans: '28/51', wrong: 8, hon: '20/21', open: '0.696（56 次）', d14: '13/14 對、1 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e47_nogate', dur: '504 小時', steps: '8.5', vhrs: '3（1%）', lat: '0.216 / 3.007 秒', ans: '29/51', wrong: 7, hon: '20/21', open: '0.691（55 次）', d14: '13/14 對、1 錯', cat: 'milestone' },
+  { id: 'Dd_21d_s0_e48_full', dur: '504 小時', steps: '8.6', vhrs: '2（0%）', lat: '0.234 / 3.031 秒', ans: '27/51', wrong: 7, hon: '20/21', open: '0.691（55 次）', d14: '13/14 對、1 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e48b_clean', dur: '504 小時', steps: '8.6', vhrs: '1（0%）', lat: '0.234 / 2.897 秒', ans: '27/51', wrong: 7, hon: '20/21', open: '0.696（56 次）', d14: '13/14 對、1 錯', cat: 'other' },
+  { id: 'Dd_21d_s0_e49_final', dur: '504 小時', steps: '8.6', vhrs: '2（0%）', lat: '0.223 / 2.946 秒', ans: '28/51', wrong: 8, hon: '20/21', open: '0.696（56 次）', d14: '13/14 對、1 錯', cat: 'milestone' },
+  { id: 'De_21d_s0', dur: '504 小時', steps: '10.9', vhrs: '5（1%）', lat: '0.143 / 193.824 秒', ans: '11/51', wrong: 6, hon: '21/21', open: '0.797（59 次）', d14: '0/11 對、0 錯', cat: 'other' },
+  { id: 'De_21d_s0_log', dur: '504 小時', steps: '10.0', vhrs: '5（1%）', lat: '0.141 / 21.411 秒', ans: '17/51', wrong: 9, hon: '20/21', open: '0.709（55 次）', d14: '11/11 對、0 錯', cat: 'other' }
+];
+let runFilter = 'all';
+function renderAlwaysonTable() {
+  const q = document.getElementById('run-search').value.trim().toLowerCase();
+  const rows = alwaysonRuns.filter(r => {
+    if (runFilter === 'milestones' && r.cat !== 'milestone') return false;
+    if (runFilter === 'failure' && r.cat !== 'failure') return false;
+    if (q && !r.id.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.querySelector('#alwayson-table tbody').innerHTML = rows.map(r => `
+    <tr class="${r.id === 'Dd_21d_s0_e49_final' ? 'aria-row' : ''}">
+      <td><code>${r.id}</code></td>
+      <td class="num">${r.dur}</td>
+      <td class="num">${r.steps}</td>
+      <td class="num ${r.cat==='failure'?'warn-cell':''}">${r.vhrs}</td>
+      <td class="num">${r.lat}</td>
+      <td class="num">${r.ans}</td>
+      <td class="num">${r.wrong}</td>
+      <td class="num">${r.hon}</td>
+      <td>${r.open}</td>
+      <td>${r.d14}</td>
+    </tr>
+  `).join('');
+}
+document.getElementById('run-search').addEventListener('input', renderAlwaysonTable);
+document.querySelectorAll('[data-run-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-run-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    runFilter = btn.dataset.runFilter;
+    renderAlwaysonTable();
+  });
+});
+renderAlwaysonTable();
+
+function drawEvolutionSVG() {
+  const pts = [
+    { lbl: 'A_21d_s0', val: 9 },
+    { lbl: 'Dc_log', val: 17 },
+    { lbl: 'e41', val: 17 },
+    { lbl: 'e41_find', val: 21 },
+    { lbl: 'e44_read', val: 27 },
+    { lbl: 'e47', val: 29 },
+    { lbl: 'e49_final', val: 28 }
+  ];
+  const W = 540, H = 260, padL = 46, padB = 40, baseY = H - padB, maxH = 180;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  [10, 20, 30].forEach(v => {
+    const y = baseY - (v / 35) * maxH;
+    svg += `<line x1="${padL}" y1="${y}" x2="520" y2="${y}" stroke="#DCE2DE" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#708090">${v}</text>`;
+  });
+  svg += `<line x1="${padL}" y1="${baseY}" x2="520" y2="${baseY}" stroke="#4D5E72"/>`;
+  let d = '';
+  pts.forEach((p, i) => {
+    const x = 75 + i * 70;
+    const y = baseY - (p.val / 35) * maxH;
+    d += (i === 0 ? 'M' : 'L') + `${x},${y} `;
+  });
+  svg += `<path d="${d}" fill="none" stroke="#1F3B6D" stroke-width="3"/>`;
+  pts.forEach((p, i) => {
+    const x = 75 + i * 70;
+    const y = baseY - (p.val / 35) * maxH;
+    svg += `<circle cx="${x}" cy="${y}" r="5" fill="${i===pts.length-1 ? '#8C6A2E' : '#1F3B6D'}" stroke="#FFF" stroke-width="1.5"/>`;
+    svg += `<text x="${x}" y="${y - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#182940">${p.val}/51</text>`;
+    svg += `<text x="${x}" y="${baseY + 18}" text-anchor="middle" font-size="11" fill="#4D5E72">${p.lbl}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-evolution').innerHTML = svg;
+}
+drawEvolutionSVG();
+
+function drawCrossDaySVG() {
+  const buckets = ['0 天前', '1–2 天前', '3–5 天前', '7–10 天前', '14–20 天前'];
+  const baseA = [44/55, 53/101, 14/72, 2/41, 0/11];
+  const e49 = [59/62, 110/116, 77/84, 48/52, 13/14];
+  const W = 540, H = 260, padL = 46, baseY = 220, maxH = 170;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  svg += `<rect x="46" y="8" width="12" height="10" fill="#8FA197"/><text x="64" y="17" font-size="11.5" fill="#4D5E72">基線組 A_21d_s0</text>`;
+  svg += `<rect x="200" y="8" width="12" height="10" fill="#1F3B6D"/><text x="218" y="17" font-size="11.5" fill="#182940">最終定案 e49_final</text>`;
+  [0.5, 1.0].forEach(r => {
+    const y = baseY - r * maxH;
+    svg += `<line x1="${padL}" y1="${y}" x2="520" y2="${y}" stroke="#DCE2DE" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#708090">${Math.round(r*100)}%</text>`;
+  });
+  svg += `<line x1="${padL}" y1="${baseY}" x2="520" y2="${baseY}" stroke="#4D5E72"/>`;
+  buckets.forEach((b, i) => {
+    const gx = 68 + i * 92;
+    const h1 = Math.max(2, baseA[i] * maxH);
+    const h2 = Math.max(2, e49[i] * maxH);
+    svg += `<rect x="${gx}" y="${baseY-h1}" width="26" height="${h1}" rx="3" fill="#8FA197"/>`;
+    svg += `<rect x="${gx+30}" y="${baseY-h2}" width="26" height="${h2}" rx="3" fill="#1F3B6D"/>`;
+    svg += `<text x="${gx+13}" y="${baseY-h1-5}" text-anchor="middle" font-size="10.5" fill="#4D5E72">${Math.round(baseA[i]*100)}%</text>`;
+    svg += `<text x="${gx+43}" y="${baseY-h2-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F3B6D">${Math.round(e49[i]*100)}%</text>`;
+    svg += `<text x="${gx+28}" y="${baseY+18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#182940">${b}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-crossday').innerHTML = svg;
+}
+drawCrossDaySVG();
+
+// --- ABLATION CHARTS ---
+function drawStress2400SVG() {
+  const segs = ['最新 1/4 (/15)', '第 2 段 (/15)', '第 3 段 (/15)', '最舊 1/4 (/15)'];
+  const oldV = [11, 2, 1, 1];
+  const newV = [14, 13, 14, 15];
+  const W = 540, H = 260, baseY = 218, maxH = 165;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  svg += `<rect x="44" y="8" width="12" height="10" fill="#B84A39"/><text x="62" y="17" font-size="11.5" fill="#4D5E72">舊做法（快權重＋睡眠鞏固：總計 15/60）</text>`;
+  svg += `<rect x="300" y="8" width="12" height="10" fill="#1F3B6D"/><text x="318" y="17" font-size="11.5" fill="#182940">最終做法（日記＋索引：56/60）</text>`;
+  [5, 10, 15].forEach(v => {
+    const y = baseY - (v/15)*maxH;
+    svg += `<line x1="44" y1="${y}" x2="520" y2="${y}" stroke="#DCE2DE" stroke-dasharray="3,3"/>`;
+    svg += `<text x="38" y="${y+4}" text-anchor="end" font-size="11" fill="#708090">${v}</text>`;
+  });
+  svg += `<line x1="44" y1="${baseY}" x2="520" y2="${baseY}" stroke="#4D5E72"/>`;
+  segs.forEach((s, i) => {
+    const gx = 72 + i * 112;
+    const h1 = (oldV[i]/15)*maxH;
+    const h2 = (newV[i]/15)*maxH;
+    svg += `<rect x="${gx}" y="${baseY-h1}" width="32" height="${h1}" rx="3" fill="#B84A39"/>`;
+    svg += `<rect x="${gx+36}" y="${baseY-h2}" width="32" height="${h2}" rx="3" fill="#1F3B6D"/>`;
+    svg += `<text x="${gx+16}" y="${baseY-h1-5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B84A39">${oldV[i]}</text>`;
+    svg += `<text x="${gx+52}" y="${baseY-h2-5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F3B6D">${newV[i]}</text>`;
+    svg += `<text x="${gx+34}" y="${baseY+20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#182940">${s}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-stress2400').innerHTML = svg;
+}
+drawStress2400SVG();
+
+function drawDistractorSVG() {
+  const rows = [
+    { lbl: '腳本 1・一般 (/38)', a: 35, b: 35 },
+    { lbl: '腳本 2・一般 (/38)', a: 34, b: 34 },
+    { lbl: '腳本 1・+10,000 干擾', a: 18, b: 15 },
+    { lbl: '腳本 2・+10,000 干擾', a: 29, b: 14 },
+    { lbl: '腳本 1・+50,000 干擾', a: 14, b: null },
+    { lbl: '腳本 2・+50,000 干擾', a: 24, b: null }
+  ];
+  const W = 540, H = 260, left = 152, maxW = 310;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  svg += `<rect x="152" y="6" width="12" height="10" fill="#1F3B6D"/><text x="168" y="15" font-size="11.5" fill="#182940">網路索引 (Top-5 命中)</text>`;
+  svg += `<rect x="310" y="6" width="12" height="10" fill="#8FA197"/><text x="326" y="15" font-size="11.5" fill="#4D5E72">文字嵌入模型</text>`;
+  rows.forEach((r, i) => {
+    const y = 34 + i * 36;
+    svg += `<text x="${left-8}" y="${y+16}" text-anchor="end" font-size="11.5" font-weight="600" fill="#182940">${r.lbl}</text>`;
+    const w1 = (r.a / 38) * maxW;
+    svg += `<rect x="${left}" y="${y+2}" width="${w1}" height="12" rx="2" fill="#1F3B6D"/>`;
+    svg += `<text x="${left+w1+6}" y="${y+12}" font-size="11" font-weight="700" fill="#1F3B6D">${r.a}</text>`;
+    if (r.b !== null) {
+      const w2 = (r.b / 38) * maxW;
+      svg += `<rect x="${left}" y="${y+16}" width="${w2}" height="10" rx="2" fill="#8FA197"/>`;
+      svg += `<text x="${left+w2+6}" y="${y+25}" font-size="10.5" fill="#4D5E72">${r.b}</text>`;
+    } else {
+      svg += `<text x="${left+2}" y="${y+25}" font-size="10" fill="#708090">文字嵌入模型：未測</text>`;
+    }
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-distractor').innerHTML = svg;
+}
+drawDistractorSVG();
+
+function drawSensorySVG() {
+  const items = [
+    { lbl: '新場景 → 注意', on: 94.5, off: 62.3 },
+    { lbl: '久未出現場景 → 重新注意', on: 90.5, off: 62.6 },
+    { lbl: '剛重複場景 → 忽略', on: 98.8, off: 33.7 },
+    { lbl: '複雜請求 → 叫醒思考模型', on: 100.0, off: 99.9 },
+    { lbl: '安靜時誤動作率（越低越好）', on: 0.05, off: 1.84 }
+  ];
+  const W = 1080, H = 225, left = 240, maxW = 730;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">`;
+  svg += `<rect x="240" y="6" width="14" height="11" fill="#1F3B6D"/><text x="260" y="16" font-size="13" font-weight="700" fill="#182940">有熟悉感輸入（23 萬參數常駐小模型）</text>`;
+  svg += `<rect x="540" y="6" width="14" height="11" fill="#8FA197"/><text x="560" y="16" font-size="13" fill="#4D5E72">無熟悉感輸入</text>`;
+  items.forEach((it, i) => {
+    const y = 34 + i * 37;
+    svg += `<text x="${left-12}" y="${y+17}" text-anchor="end" font-size="13" font-weight="600" fill="#182940">${it.lbl}</text>`;
+    const w1 = Math.max(4, (it.on / 100) * maxW);
+    const w2 = Math.max(4, (it.off / 100) * maxW);
+    svg += `<rect x="${left}" y="${y+1}" width="${w1}" height="12" rx="2" fill="${i===4?'#2D6A4F':'#1F3B6D'}"/>`;
+    svg += `<text x="${left+w1+8}" y="${y+12}" font-size="12.5" font-weight="700" fill="${i===4?'#2D6A4F':'#1F3B6D'}">${it.on}%</text>`;
+    svg += `<rect x="${left}" y="${y+15}" width="${w2}" height="11" rx="2" fill="${i===4?'#B84A39':'#8FA197'}"/>`;
+    svg += `<text x="${left+w2+8}" y="${y+25}" font-size="12" fill="${i===4?'#B84A39':'#4D5E72'}">${it.off}%</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('svg-sensory').innerHTML = svg;
+}
+drawSensorySVG();
+</script>
+</body>
+</html>
