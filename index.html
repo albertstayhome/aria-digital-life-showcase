@@ -700,10 +700,14 @@
         <h3 class="card-title">互動概念流程模擬器（三種生活情境）</h3>
         <span class="sim-notice">公開概念流程模擬展示（非真實專有引擎程式碼）</span>
       </div>
-      <div class="sim-controls">
+      <div class="sim-controls" style="margin-bottom:10px;">
         <button class="sim-btn active" data-sim="basic">情境 1：日常基本回憶</button>
         <button class="sim-btn" data-sim="update">情境 2：口語臨時改口</button>
         <button class="sim-btn" data-sim="honest">情境 3：未曾提及拒答（誠實測試）</button>
+      </div>
+      <div class="filter-bar" style="margin-bottom:14px;">
+        <input type="text" id="sim-custom-input" class="search-input" style="max-width:440px;" placeholder="自行輸入生活提問測試（如：牛奶在哪、印章在哪、護照在哪）..." />
+        <button type="button" id="sim-custom-btn" class="sim-btn" style="background:var(--navy); color:#FFF; border-color:var(--navy);">執行概念檢索</button>
       </div>
       <div id="sim-stage"></div>
     </div>
@@ -714,7 +718,7 @@
     <div class="card">
       <div class="card-header">
         <h3 class="card-title">HomeMem-Bench 官方評測圖表（60 天家庭生活對話・823 輪・104 題）</h3>
-        <span class="card-sub">84 題講過的事 ＋ 20 題沒講過的事｜所有系統統一於本機執行回答模型 Claude Haiku 5.5</span>
+        <span class="card-sub">84 題講過的事 ＋ 20 題沒講過的事｜所有 7 套記憶系統均於本機環境評測，統一搭配同一回答模型 Claude Haiku 5.5</span>
       </div>
       <div class="pill-group" id="bench-chart-pills">
         <button class="pill-btn active" data-chart="all">四圖總覽 (2×2)</button>
@@ -781,7 +785,6 @@
   </section>
 
   <!-- TAB 3: ALWAYSON 21 DAYS -->
-  <section id="tab-panel-dummy" style="display:none"></section>
   <section id="tab-alwayson" class="tab-panel">
     <div class="vs-grid">
       <div class="vs-card good">
@@ -832,7 +835,7 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">21 天模擬迭代演進：問題答對數與植物人小時變化</h3>
+          <h3 class="card-title">21 天模擬迭代演進：關鍵里程碑問題答對數變化（504 小時常駐）</h3>
           <span class="card-sub">來自 21天常駐模擬_指標表.md 關鍵節點</span>
         </div>
         <div id="svg-evolution"></div>
@@ -1016,15 +1019,27 @@ const simData = {
   }
 };
 
-function renderSim(key) {
-  const d = simData[key];
+const customDiaryPool = [
+  { id: '#104', day: '第 1 天 08:20', text: '「備用鑰匙我放在鞋櫃最上面那層喔。」', keys: ['鑰匙', '備用', '鞋櫃'], ans: '依只增不改日記 #104 原話：「你第 1 天說備用鑰匙放在鞋櫃最上面那層。」' },
+  { id: '#105', day: '第 2 天 19:15', text: '「客廳冷氣濾網下週記得洗。」', keys: ['冷氣', '濾網'], ans: '依只增不改日記 #105 原話：「第 2 天曾提到客廳冷氣濾網下週記得洗。」' },
+  { id: '#106', day: '第 3 天 07:45', text: '「牛奶剩半瓶在冰箱門邊。」', keys: ['牛奶', '冰箱'], ans: '依只增不改日記 #106 原話：「牛奶剩半瓶放在冰箱門邊。」' },
+  { id: '#211', day: '第 5 天 14:10', text: '「印章先放書桌第一個抽屜。」', keys: ['印章', '抽屜'], old: true },
+  { id: '#212', day: '第 5 天 14:12', text: '「不對，印章換成放另一個抽屜（第二層）。」', keys: ['印章', '抽屜', '第二層'], ans: '嚴格比對時間軸 #211→#212（口語改口）：「第 5 天 14:12 已改口為書桌第二層抽屜。」' },
+  { id: '#213', day: '第 6 天 09:00', text: '「門禁卡掛在玄關掛勾。」', keys: ['門禁卡', '玄關', '掛勾'], ans: '依只增不改日記 #213 原話：「門禁卡掛在玄關掛勾上。」' },
+  { id: '#301', day: '第 8 天 18:30', text: '「藍色保溫瓶放辦公室抽屜。」', keys: ['保溫瓶', '水壺', '藍色'], ans: '依只增不改日記 #301 原話：「藍色保溫瓶放在辦公室抽屜。」' },
+  { id: '#302', day: '第 10 天 12:10', text: '「黑色雨傘借給同事帶走了。」', keys: ['雨傘', '傘', '黑色'], ans: '依只增不改日記 #302 原話：「第 10 天提到黑色雨傘借給同事帶走了。」' },
+  { id: '#303', day: '第 11 天 20:05', text: '「紅色背包剛洗好晾在陽台。」', keys: ['背包', '書包', '陽台', '紅色'], ans: '依只增不改日記 #303 原話：「紅色背包剛洗好，目前晾在陽台。」' },
+  { id: '#304', day: '第 12 天 21:40', text: '「快充充電線收在客廳沙發旁收納籃。」', keys: ['充電線', '快充', '沙發'], ans: '依只增不改日記 #304 原話：「快充充電線收在客廳沙發旁收納籃。」' }
+];
+
+function renderSimStage(queryText, entries, indexNote, answerText, isHonest) {
   const stage = document.getElementById('sim-stage');
   stage.innerHTML = `
-    <div style="margin-bottom:12px; font-weight:700; color:var(--ink); font-size:14.5px;">提問輸入：${d.query}</div>
+    <div style="margin-bottom:12px; font-weight:700; color:var(--ink); font-size:14.5px;">提問輸入：${queryText}</div>
     <div class="sim-grid">
       <div class="sim-col">
         <h4>Step 1｜只增不改日記（紀錄檔）</h4>
-        ${d.diary.map(e => `
+        ${entries.map(e => `
           <div class="sim-entry ${e.match ? 'match' : 'muted'}">
             <span class="sim-badge">${e.id}</span><span class="sim-badge">${e.day}</span>
             <div style="margin-top:4px; ${e.old ? 'text-decoration:line-through; color:var(--ink-subtle);' : ''}">${e.text}</div>
@@ -1035,7 +1050,7 @@ function renderSim(key) {
         <h4>Step 2｜固定大小網路索引</h4>
         <div class="sim-entry match">
           <strong>一次運算找出 Top-5 筆號</strong>
-          <p style="margin:6px 0 0; color:var(--ink-muted);">${d.indexNote}</p>
+          <p style="margin:6px 0 0; color:var(--ink-muted);">${indexNote}</p>
         </div>
         <div class="sim-entry">
           <span class="sim-badge">中位搜尋耗時</span> <strong>1.2 ms</strong><br/>
@@ -1044,17 +1059,59 @@ function renderSim(key) {
       </div>
       <div class="sim-col">
         <h4>Step 3｜嚴格讀取與回答輸出</h4>
-        <div class="sim-answer ${d.honest ? 'honest' : ''}">${d.answer}</div>
+        <div class="sim-answer ${isHonest ? 'honest' : ''}">${answerText}</div>
       </div>
     </div>
   `;
 }
-document.querySelectorAll('.sim-btn').forEach(btn => {
+
+function renderSim(key) {
+  const d = simData[key];
+  renderSimStage(d.query, d.diary, d.indexNote, d.answer, d.honest);
+}
+
+function runCustomSimQuery() {
+  const raw = document.getElementById('sim-custom-input').value.trim();
+  const q = raw || '我的護照放在哪裡？';
+  document.querySelectorAll('.sim-btn[data-sim]').forEach(b => b.classList.remove('active'));
+  const hits = customDiaryPool.filter(item => item.keys.some(k => q.includes(k)));
+  if (hits.length > 0) {
+    const picked = [...hits];
+    for (const item of customDiaryPool) {
+      if (picked.length >= 3) break;
+      if (!picked.includes(item)) picked.push(item);
+    }
+    const entries = picked.slice(0, 3).map(e => ({ ...e, match: hits.includes(e) }));
+    const best = hits[hits.length - 1];
+    renderSimStage(
+      `「${q}」（自訂提問測試）`,
+      entries,
+      `概念檢索於 1.2 ms 內從 10 筆生活日記定位筆號 ${hits.map(h => h.id).join('、')}，僅送交最相關原句給回答模型。`,
+      best.ans,
+      false
+    );
+  } else {
+    const entries = customDiaryPool.slice(0, 3).map(e => ({ ...e, match: false }));
+    renderSimStage(
+      `「${q}」（自訂未提及測試）`,
+      entries,
+      '網路索引依習慣選出最接近的前 5 筆日常紀錄（約 205 字），交由嚴格讀取逐句核對關鍵物件。',
+      `嚴格讀取核對前 5 筆原句均無「${q.replace(/[？?在哪放哪裡怎麼]/g, '') || q}」相關紀錄 → 誠實拒答（不亂編）：「我不記得你曾提過這件事。」`,
+      true
+    );
+  }
+}
+
+document.querySelectorAll('.sim-btn[data-sim]').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.sim-btn[data-sim]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderSim(btn.dataset.sim);
   });
+});
+document.getElementById('sim-custom-btn').addEventListener('click', runCustomSimQuery);
+document.getElementById('sim-custom-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') runCustomSimQuery();
 });
 renderSim('basic');
 
