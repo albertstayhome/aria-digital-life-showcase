@@ -584,7 +584,7 @@
       </div>
       <div class="brand-meta">
         <span>115-1 TAICA 生成式AI 期末專案</span>
-        <span class="ip-pill">🔒 公開資料版（核心方法與實作細節已依規範保留）</span>
+        <span class="ip-pill">🔒 課程展示版（核心實作因後續延伸規劃暫不公開）</span>
       </div>
     </div>
     <nav class="tabs" role="tablist">
@@ -592,7 +592,7 @@
       <button class="tab-btn" data-tab="bench">2. HomeMem-Bench 評測比較</button>
       <button class="tab-btn" data-tab="alwayson">3. 21 天常駐模擬演進</button>
       <button class="tab-btn" data-tab="ablation">4. 壓力測試與感官消融</button>
-      <button class="tab-btn" data-tab="policy">5. 公開與不公開邊界</button>
+      <button class="tab-btn" data-tab="policy">5. 公開範圍與保留說明</button>
     </nav>
   </div>
 </header>
@@ -641,7 +641,7 @@
     <div class="card">
       <div class="card-header">
         <h3 class="card-title">公開概念架構圖（四模組分工）</h3>
-        <span class="card-sub">僅展示公開概念層級；具體參數與核心演算法依公開版規範標示為不公開</span>
+        <span class="card-sub">展示系統概念層級架構；核心參數與底層演算法因後續延伸研究暫不公開</span>
       </div>
       <div class="arch-flow">
         <div class="arch-box">
@@ -659,7 +659,7 @@
             <div class="arch-name">常駐感官小模型</div>
             <p class="arch-desc">23 萬參數輕量常駐模型（每 tick 0.65 ms），決定等待、回應或叫醒思考模型。具合法靜息狀態，避免自我循環空轉。</p>
           </div>
-          <span class="arch-tag secret">煞車與熟悉感實作 ■ 不公開</span>
+          <span class="arch-tag secret">煞車與熟悉感實作 ■ 暫不公開</span>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-box highlight">
@@ -681,7 +681,7 @@
               </div>
             </div>
           </div>
-          <span class="arch-tag secret">鍵組成、寫入規則與讀取提示詞 ■ 不公開</span>
+          <span class="arch-tag secret">鍵組成、寫入規則與讀取提示詞 ■ 暫不公開</span>
         </div>
         <div class="arch-arrow">→</div>
         <div class="arch-box">
@@ -698,7 +698,7 @@
     <div class="card">
       <div class="card-header">
         <h3 class="card-title">互動概念流程模擬器（三種生活情境）</h3>
-        <span class="sim-notice">公開概念流程模擬展示（純前端示意，非底層專有引擎）</span>
+        <span class="sim-notice">概念流程互動模擬（純前端示意，非本機底層引擎）</span>
       </div>
       <div class="sim-controls" style="margin-bottom:10px;">
         <button class="sim-btn active" data-sim="basic">情境 1：日常基本回憶</button>
@@ -836,7 +836,7 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">21 天模擬迭代演進：關鍵里程碑問題答對數變化（504 小時常駐）</h3>
-          <span class="card-sub">來自 21天常駐模擬_指標表.md 關鍵節點</span>
+          <span class="card-sub">21 天（504 小時）常駐模擬關鍵演進節點</span>
         </div>
         <div id="svg-evolution"></div>
       </div>
@@ -925,29 +925,29 @@
   <section id="tab-policy" class="tab-panel">
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title">研究公開與核心方法保密邊界聲明</h3>
-        <span class="card-sub">依據「公開資料包/研究數據_公開版.md」第四節整理</span>
+        <h3 class="card-title">專案公開範圍與核心實作保留說明</h3>
+        <span class="card-sub">因後續規劃延伸研究與應用開發，底層實作細節暫不公開</span>
       </div>
       <p style="margin-top: 0; color: var(--ink-muted); font-size: 14px;">
-        為方便課程審查與學術交流，本系統所有 <strong>量化評測數據、7 系統比較結果、21 天常駐模擬紀錄、消融實驗數據與高階概念架構</strong> 均已完整公開於本互動平台與專案簡報；而涉及系統核心演算法與專有實作參數之項目則依授權規範列為不公開：
+        為便於課程審查與結果驗證，本專題所有 <strong>量化評測數據、7 系統比較結果、21 天常駐模擬紀錄、消融實驗數據與高階概念架構</strong> 均已完整呈現於本互動平台與專案簡報；而因後續仍規劃進一步延伸研究與實務應用，下列核心演算法細節與原始程式碼目前暫不公開：
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width: 45%;">不公開項目</th>
-              <th style="width: 20%;">公開狀態</th>
-              <th style="width: 35%;">原因說明</th>
+              <th style="width: 45%;">暫不公開項目</th>
+              <th style="width: 20%;">目前狀態</th>
+              <th style="width: 35%;">保留原因</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>索引鍵的組成方式（用哪些單元、如何加權、保留幾個）</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
-            <tr><td>紀錄地址的產生方式</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
-            <tr><td>索引的寫入規則與參數</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
-            <tr><td>聽寫流程細節（暫存、日期修正、夜間重聽）</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
-            <tr><td>嚴格讀取的規則與提示詞</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
-            <tr><td>常駐模型的煞車機制與熟悉感計算</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
-            <tr><td>原始程式碼</td><td><span class="ip-pill">■ 不公開</span></td><td>核心方法</td></tr>
+            <tr><td>索引鍵的組成方式（用哪些單元、如何加權、保留幾個）</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
+            <tr><td>紀錄地址的產生方式</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
+            <tr><td>索引的寫入規則與參數</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
+            <tr><td>聽寫流程細節（暫存、日期修正、夜間重聽）</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
+            <tr><td>嚴格讀取的規則與提示詞</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
+            <tr><td>常駐模型的煞車機制與熟悉感計算</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
+            <tr><td>底層引擎原始程式碼</td><td><span class="ip-pill">■ 暫不公開</span></td><td>後續延伸研究保留</td></tr>
           </tbody>
         </table>
       </div>
@@ -957,7 +957,7 @@
 </main>
 
 <footer class="footer">
-  數位生命 Aria（aria-memory）公開成果展示平台 ｜ 數據來源：公開資料包實測與 21 天常駐模擬指標紀錄
+  數位生命 Aria（aria-memory）線上成果展示平台 ｜ 數據來源：HomeMem-Bench 60 天評測與 21 天常駐模擬紀錄
 </footer>
 
 <script>
